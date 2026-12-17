@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f5f4f0" />
+  <meta name="description" content="VELORA is a browser concept built around speed, clarity, and deep customization. A calmer way to browse is in the works." />
+  <title>VELORA — A calmer way to browse</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="announcement">
+    <span class="status-dot"></span>
+    <span>A new browsing experience is taking shape.</span>
+    <a href="#vision">Meet the idea <span aria-hidden="true">↗</span></a>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="VELORA home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 36 36" fill="none"><path d="M18 3.5 32 11.7v12.6L18 32.5 4 24.3V11.7L18 3.5Z" stroke="currentColor" stroke-width="1.6"/><path d="m11 13 7 13 7-13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="8.1" r="1.7" fill="currentColor"/></svg>
+      </span>
+      <span>VELORA</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#experience">Experience</a>
+      <a href="#principles">Principles</a>
+      <a href="#roadmap">Roadmap</a>
+    </nav>
+    <a class="header-cta" href="#experience">Explore VELORA <span aria-hidden="true">↗</span></a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero section-wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE BROWSER, REIMAGINED</div>
+        <h1>The web should<br />feel <em>like yours.</em></h1>
+        <p class="hero-description">A lighter, more personal way to explore the internet. Thoughtfully designed, deeply customizable, and built to stay out of your way.</p>
+        <div class="hero-actions">
+          <a class="button button-dark" href="#experience">Discover the vision <span aria-hidden="true">↘</span></a>
+          <a class="text-link" href="#principles">What makes it different <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="hero-note"><span class="pulse"></span> Early concept · Currently in development</div>
+      </div>
+
+      <div class="hero-art" aria-label="Preview of the VELORA browser interface">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="float-label label-top"><span class="label-icon">✳</span> Made to feel effortless</div>
+        <div class="browser-window" id="browserPreview">
+          <div class="browser-topbar">
+            <div class="window-controls"><i></i><i></i><i></i></div>
+            <div class="browser-tab active-tab"><span class="tab-favicon">v</span> New tab <span class="tab-x">×</span></div>
+            <div class="new-tab">+</div>
+            <div class="topbar-spacer"></div>
+            <div class="browser-menu-dots">•••</div>
+          </div>
+          <div class="browser-toolbar">
+            <span class="toolbar-arrow">←</span><span class="toolbar-arrow muted">→</span><span class="toolbar-reload">↻</span>
+            <div class="address-bar"><span class="lock">⌑</span><span>Search or enter an address</span><span class="address-star">☆</span></div>
+            <span class="toolbar-icon">◇</span><span class="profile-dot">V</span>
+          </div>
+          <div class="browser-content">
+            <aside class="browser-rail">
+              <div class="rail-logo">v</div>
+              <div class="rail-item selected">⌂</div><div class="rail-item">▤</div><div class="rail-item">◷</div><div class="rail-item">☆</div>
+              <div class="rail-bottom">⚙</div>
+            </aside>
+            <div class="newtab-content">
+              <div class="newtab-greeting">A little room to think.</div>
+              <div class="newtab-date">YOUR SPACE ON THE WEB</div>
+              <div class="mock-search"><span>⌕</span> What are you looking for today?<kbd>↵</kbd></div>
+              <div class="quick-links"><div class="quick-link"><b>◉</b><span>Explore</span></div><div class="quick-link"><b>✳</b><span>Discover</span></div><div class="quick-link"><b>＋</b><span>Add shortcut</span></div></div>
+              <div class="preview-bottom-row"><div class="preview-card"><div class="preview-card-art art-one"><span>01</span></div><small>YOUR WORKSPACE</small><strong>Everything in its place.</strong></div><div class="preview-card"><div class="preview-card-art art-two"><span>02</span></div><small>YOUR INTERNET</small><strong>Room for what matters.</strong></div></div>
+            </div>
+          </div>
+          <div class="browser-status"><span><i></i> VELORA preview</span><span>Personal space <b>✦</b></span></div>
+        </div>
+        <div class="float-label label-bottom"><span class="mini-swatch swatch-peach"></span><span class="mini-swatch swatch-lilac"></span><span class="mini-swatch swatch-mint"></span> Your look. Your rules.</div>
+        <div class="hero-sticker">LESS CLUTTER.<br /><span>MORE YOU.</span></div>
+      </div>
+    </section>
+
+    <section class="signal-strip" aria-label="Product values">
+      <div><span class="signal-number">01</span><span>Light by design</span></div>
+      <div><span class="signal-number">02</span><span>Yours to customize</span></div>
+      <div><span class="signal-number">03</span><span>Focused on the web</span></div>
+      <div class="signal-end">BUILT AROUND YOU <span>✳</span></div>
+    </section>
+
+    <section class="experience section-wrap" id="experience">
+      <div class="section-heading">
+        <div><div class="eyebrow"><span class="eyebrow-line"></span> A DIFFERENT KIND OF BROWSER</div><h2>Less browser.<br /><em>More breathing room.</em></h2></div>
+        <p>Most browsers keep adding more. VELORA starts with a simpler question: what if your browser only carried what you actually need?</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card feature-large">
+          <div class="feature-meta"><span>01 / PERSONAL</span><span class="feature-symbol">↗</span></div>
+          <div class="feature-visual visual-custom"><div class="theme-panel"><span class="theme-panel-title">APPEARANCE</span><div class="theme-choice active-choice"><i class="theme-dot dot-cream"></i> Soft neutral <b>✓</b></div><div class="theme-choice"><i class="theme-dot dot-violet"></i> After hours</div><div class="theme-choice"><i class="theme-dot dot-green"></i> Evergreen</div><div class="theme-slider"><span></span></div><div class="theme-caption">Make it feel like home.</div></div><div class="color-orbit"></div></div>
+          <h3>Your browser, your rules.</h3><p>Shape the interface around the way you think. Themes, layouts, colors, and little details should be yours to decide.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-meta"><span>02 / LIGHTWEIGHT</span><span class="feature-symbol">✳</span></div>
+          <div class="feature-visual visual-light"><div class="light-stack"><div class="stack-line line-a"></div><div class="stack-line line-b"></div><div class="stack-line line-c"></div><div class="stack-orb"></div><span>ONLY WHAT YOU NEED</span></div></div>
+          <h3>Light on purpose.</h3><p>A focused foundation, careful resource use, and no unnecessary extras competing for your attention.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-meta"><span>03 / FOCUSED</span><span class="feature-symbol">⌁</span></div>
+          <div class="feature-visual visual-focus"><div class="focus-window"><div class="focus-top"><i></i><i></i><i></i></div><div class="focus-lines"><b></b><i></i><i></i><i></i></div><div class="focus-highlight"></div></div><div class="focus-glow"></div></div>
+          <h3>Space to focus.</h3><p>A calm interface that puts the page first, with controls that feel close when you need them and quiet when you don't.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="customize-section" id="vision">
+      <div class="customize-inner section-wrap">
+        <div class="customize-copy"><div class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> MAKE IT YOURS</div><h2>Your space.<br /><em>Your atmosphere.</em></h2><p>Go minimal. Go expressive. Keep it familiar or make it completely your own. Your browser should fit your world, not the other way around.</p><a href="#roadmap" class="button button-light">See what's ahead <span aria-hidden="true">↗</span></a></div>
+        <div class="theme-showcase">
+          <div class="theme-card theme-card-back"><span>AFTER HOURS</span><div class="theme-mini-window dark-mini"><i></i><i></i><i></i><b></b><b></b></div></div>
+          <div class="theme-card theme-card-front"><span>SOFT STUDIO</span><div class="theme-mini-window light-mini"><i></i><i></i><i></i><b></b><b></b></div><div class="theme-palette"><i></i><i></i><i></i><i></i><i></i></div></div>
+          <div class="theme-caption-float">A different mood, one click away.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="principles section-wrap" id="principles">
+      <div class="principles-title"><div class="eyebrow"><span class="eyebrow-line"></span> THE THINKING BEHIND IT</div><h2>Good software<br />knows when to <em>step back.</em></h2></div>
+      <div class="principle-list">
+        <article><span>01</span><div><h3>Clarity over clutter</h3><p>Every element should earn its place. A browser is a doorway to the web, not the destination.</p></div><b>↗</b></article>
+        <article><span>02</span><div><h3>Personal by default</h3><p>Customization should be part of the experience, not buried under endless settings.</p></div><b>↗</b></article>
+        <article><span>03</span><div><h3>Performance is a feature</h3><p>Fast, responsive, and considerate of your system. Lightweight should be a design decision from day one.</p></div><b>↗</b></article>
+      </div>
+    </section>
+
+    <section class="roadmap-section" id="roadmap">
+      <div class="roadmap-inner section-wrap">
+        <div class="roadmap-copy"><div class="eyebrow"><span class="eyebrow-line"></span> THE JOURNEY STARTS HERE</div><h2>Not another browser.<br /><em>A better feeling.</em></h2><p>VELORA is an early-stage concept. The first milestone is a fast, thoughtful desktop browser, with customization at its core.</p><a href="#top" class="button button-dark">Back to the top <span aria-hidden="true">↑</span></a></div>
+        <div class="roadmap-card"><div class="roadmap-card-head"><span>DEVELOPMENT NOTES</span><span class="live-dot">IN PROGRESS</span></div><div class="roadmap-step active-step"><span class="step-icon">✓</span><div><b>The idea</b><small>Define the experience and its principles</small></div><span class="step-state">DEFINED</span></div><div class="roadmap-step active-step"><span class="step-icon">↗</span><div><b>First foundations</b><small>Explore the interface and technical base</small></div><span class="step-state">UNDERWAY</span></div><div class="roadmap-step future-step"><span class="step-icon">○</span><div><b>Private testing</b><small>Build, test, and refine the first version</small></div><span class="step-state">UP NEXT</span></div><div class="roadmap-step future-step"><span class="step-icon">○</span><div><b>Public release</b><small>Share it with the world</small></div><span class="step-state">LATER</span></div><div class="roadmap-footnote">No launch date announced. Just a clear direction.</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main"><a class="brand footer-brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 36 36" fill="none"><path d="M18 3.5 32 11.7v12.6L18 32.5 4 24.3V11.7L18 3.5Z" stroke="currentColor" stroke-width="1.6"/><path d="m11 13 7 13 7-13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="8.1" r="1.7" fill="currentColor"/></svg></span><span>VELORA</span></a><p>A calmer way to browse.<br />Made with intention.</p><a class="footer-top" href="#top">BACK TO TOP ↑</a></div>
+    <div class="footer-bottom"><span>© 2026 VELORA · AN INDEPENDENT BROWSER PROJECT</span><span>EARLY CONCEPT — NOT AVAILABLE YET</span></div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
