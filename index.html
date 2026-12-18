@@ -148,7 +148,7 @@
           <a class="button button-dark" href="#download" data-open-download aria-haspopup="dialog">Download VELORA <span aria-hidden="true">↓</span></a>
           <a class="text-link" href="#experience">Explore features <span aria-hidden="true">→</span></a>
         </div>
-        <div class="hero-note"><span class="pulse"></span> Version 0.1.26 Beta · Windows 10/11 · 64-bit</div>
+        <div class="hero-note"><span class="pulse"></span> Version 0.1.27 Beta · Windows 10/11 · 64-bit</div>
       </div>
 
       <div class="hero-art" aria-label="Preview of the VELORA browser interface">
@@ -264,7 +264,7 @@
     <section class="roadmap-section" id="roadmap">
       <div class="roadmap-inner section-wrap">
         <div class="roadmap-copy"><div class="eyebrow"><span class="eyebrow-line"></span> THE JOURNEY STARTS HERE</div><h2>Not another browser.<br /><em>A better feeling.</em></h2><p>VELORA has reached its first public beta. The core browser, customization, and AI integrations are available for Windows while development continues.</p><a href="#download" class="button button-dark" data-open-download aria-haspopup="dialog">Download VELORA <span aria-hidden="true">↓</span></a></div>
-        <div class="roadmap-card"><div class="roadmap-card-head"><span>DEVELOPMENT NOTES</span><span class="live-dot">BETA AVAILABLE</span></div><div class="roadmap-step active-step"><span class="step-icon">✓</span><div><b>The idea</b><small>Define the experience and its principles</small></div><span class="step-state">DONE</span></div><div class="roadmap-step active-step"><span class="step-icon">✓</span><div><b>Browser foundations</b><small>Build the Windows browser and core features</small></div><span class="step-state">DONE</span></div><div class="roadmap-step active-step"><span class="step-icon">✓</span><div><b>Beta testing</b><small>Test the major browser features</small></div><span class="step-state">PASSED</span></div><div class="roadmap-step active-step"><span class="step-icon">↓</span><div><b>Public beta</b><small>VELORA 0.1.26 is available for Windows</small></div><span class="step-state">AVAILABLE</span></div><div class="roadmap-footnote">The beta is available now. More improvements are on the way.</div></div>
+        <div class="roadmap-card"><div class="roadmap-card-head"><span>DEVELOPMENT NOTES</span><span class="live-dot">BETA AVAILABLE</span></div><div class="roadmap-step active-step"><span class="step-icon">✓</span><div><b>The idea</b><small>Define the experience and its principles</small></div><span class="step-state">DONE</span></div><div class="roadmap-step active-step"><span class="step-icon">✓</span><div><b>Browser foundations</b><small>Build the Windows browser and core features</small></div><span class="step-state">DONE</span></div><div class="roadmap-step active-step"><span class="step-icon">✓</span><div><b>Beta testing</b><small>Test the major browser features</small></div><span class="step-state">PASSED</span></div><div class="roadmap-step active-step"><span class="step-icon">↓</span><div><b>Public beta</b><small>VELORA 0.1.27 adds customizable start-page shortcuts and is available for Windows</small></div><span class="step-state">AVAILABLE</span></div><div class="roadmap-footnote">The beta is available now. More improvements are on the way.</div></div>
       </div>
     </section>
   </main>
@@ -398,7 +398,7 @@
           </div>
           <div class="bug-field">
             <label for="bugVersion">VELORA version</label>
-            <input id="bugVersion" name="app_version" type="text" maxlength="40" value="0.1.26 Beta" required />
+            <input id="bugVersion" name="app_version" type="text" maxlength="40" value="0.1.27 Beta" required />
           </div>
           <div class="bug-field">
             <label for="bugPlatform">Operating system</label>
@@ -431,7 +431,7 @@
 
   <footer class="site-footer">
     <div class="footer-main"><a class="brand footer-brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 36 36" fill="none"><path d="M18 3.5 32 11.7v12.6L18 32.5 4 24.3V11.7L18 3.5Z" stroke="currentColor" stroke-width="1.6"/><path d="m11 13 7 13 7-13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="8.1" r="1.7" fill="currentColor"/></svg></span><span>VELORA</span></a><p>A calmer way to browse.<br />Made with intention.</p><a class="footer-report-bug" href="#report-bug" data-open-bug-report aria-haspopup="dialog">Report a bug ↗</a><a class="footer-top" href="#top">BACK TO TOP ↑</a></div>
-    <div class="footer-bottom"><span>© 2026 VELORA · AN INDEPENDENT BROWSER PROJECT</span><span>VELORA 0.1.26 BETA — AVAILABLE FOR WINDOWS</span></div>
+    <div class="footer-bottom"><span>© 2026 VELORA · AN INDEPENDENT BROWSER PROJECT</span><span>VELORA 0.1.27 BETA — AVAILABLE FOR WINDOWS</span></div>
   </footer>
   <script src="script.js"></script>
 
@@ -672,8 +672,8 @@
           return;
         }
 
-        if (!SUPABASE_URL || SUPABASE_URL.includes("YOUR_SUPABASE_PROJECT_URL") ||
-            !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY")) {
+        if (!SUPABASE_URL || SUPABASE_URL.includes("https://egktjnewhbnsqvqkrtju.supabase.co") ||
+            !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes("sb_publishable_0VFDp38eI71qMTz9j2sq2w_FyBLWPHT")) {
           setStatus("Bug reporting is not configured. Check the Supabase project URL and publishable key near the bottom of index.html.", "error");
           return;
         }
@@ -733,7 +733,7 @@
           }
 
           form.reset();
-          document.getElementById("bugVersion").value = "0.1.26 Beta";
+          document.getElementById("bugVersion").value = "0.1.27 Beta";
           document.getElementById("bugPlatform").value = /Windows NT 10/i.test(navigator.userAgent) ? "Windows 11" : "Other / unsure";
           setStatus("Thank you! Your bug report was submitted successfully.", "success");
         } catch (error) {
