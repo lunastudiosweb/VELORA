@@ -74,6 +74,43 @@
     .vd-dialog-footer a:hover { text-decoration: underline; }
     @media (max-width: 560px) { .vd-dialog-header { padding: 16px 18px; } .vd-dialog-content { padding: 22px 18px 18px; } .vd-choice-grid { grid-template-columns: 1fr; } .vd-choice { min-height: 132px; } .vd-release { align-items: flex-start; flex-direction: column; } .vd-release-link { align-self: flex-start; } .vd-dialog-footer { padding: 14px 18px; } }
 
+    /* Bug report entry point and form */
+    .bug-report-nav { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid #dce2d8; border-radius: 999px; color: #39483b !important; font-weight: 700; }
+    .bug-report-nav:hover { background: #edf2e9; text-decoration: none; }
+    .velora-bug-dialog { width: min(700px, calc(100vw - 30px)); max-width: none; max-height: min(88vh, 900px); padding: 0; border: 1px solid rgba(37,48,40,.12); border-radius: 24px; background: #f8f8f3; color: #202923; box-shadow: 0 30px 100px rgba(9,18,12,.3); overflow: hidden; }
+    .velora-bug-dialog::backdrop { background: rgba(13,20,15,.66); backdrop-filter: blur(7px); }
+    .bug-dialog-shell { display: flex; flex-direction: column; max-height: min(88vh, 900px); }
+    .bug-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 19px 24px; border-bottom: 1px solid #e3e6dd; }
+    .bug-dialog-brand { display: flex; align-items: center; gap: 10px; color: #26342a; font-family: Manrope, sans-serif; font-size: 12px; font-weight: 800; letter-spacing: .13em; }
+    .bug-dialog-brand-mark { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 10px; background: #e4ebdf; color: #526b50; font-size: 15px; }
+    .bug-dialog-close { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #e9ece5; color: #344237; font-size: 22px; cursor: pointer; }
+    .bug-dialog-content { padding: 24px; overflow: auto; }
+    .bug-kicker { margin: 0 0 8px; color: #71836c; font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .bug-title { margin: 0; color: #202923; font-family: Manrope, sans-serif; font-size: clamp(27px, 5vw, 37px); line-height: 1.12; letter-spacing: -.045em; }
+    .bug-intro { margin: 10px 0 22px; color: #68736a; font-size: 13px; line-height: 1.65; }
+    .bug-form { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 15px; }
+    .bug-field { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+    .bug-field-full { grid-column: 1 / -1; }
+    .bug-field label { color: #39483b; font-size: 12px; font-weight: 700; }
+    .bug-field input, .bug-field select, .bug-field textarea { width: 100%; min-height: 44px; box-sizing: border-box; padding: 11px 12px; border: 1px solid #d8dfd4; border-radius: 11px; outline: none; background: #fff; color: #202923; font: inherit; font-size: 13px; }
+    .bug-field textarea { min-height: 106px; resize: vertical; line-height: 1.5; }
+    .bug-field input:focus, .bug-field select:focus, .bug-field textarea:focus { border-color: #849b78; box-shadow: 0 0 0 3px rgba(132,155,120,.16); }
+    .bug-field small { color: #7b857b; font-size: 11px; line-height: 1.45; }
+    .bug-privacy-note { grid-column: 1 / -1; margin: 0; padding: 12px 14px; border-radius: 11px; background: #edf2e9; color: #5e6c5d; font-size: 11px; line-height: 1.55; }
+    .bug-form-actions { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 2px; }
+    .bug-submit { min-height: 46px; padding: 0 20px; border: 0; border-radius: 999px; background: #253229; color: #f5f6f1; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .bug-submit:hover:not(:disabled) { background: #435844; }
+    .bug-submit:disabled { cursor: wait; opacity: .65; }
+    .bug-cancel { border: 0; background: transparent; color: #657264; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .bug-status { grid-column: 1 / -1; min-height: 20px; margin: 0; color: #657264; font-size: 12px; line-height: 1.5; }
+    .bug-status[data-state="success"] { color: #28623b; }
+    .bug-status[data-state="error"] { color: #a23832; }
+    .bug-honeypot { position: absolute !important; left: -10000px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; }
+    .footer-report-bug { display: inline-flex; align-items: center; gap: 8px; margin-left: 22px; color: inherit; font-size: 12px; font-weight: 700; text-decoration: none; }
+    .footer-report-bug:hover { text-decoration: underline; }
+    @media (max-width: 760px) { .bug-report-nav { padding: 6px 9px; font-size: 11px; } }
+    @media (max-width: 560px) { .bug-dialog-header { padding: 16px 18px; } .bug-dialog-content { padding: 20px 18px; } .bug-form { grid-template-columns: 1fr; } .bug-field-full, .bug-privacy-note, .bug-form-actions, .bug-status { grid-column: 1; } .bug-form-actions { align-items: stretch; flex-direction: column-reverse; } .bug-submit { width: 100%; } .footer-report-bug { margin-left: 0; margin-top: 14px; } }
+
   </style>
 
 </head>
@@ -95,6 +132,7 @@
       <a href="#experience">Experience</a>
       <a href="#principles">Principles</a>
       <a href="#roadmap">Roadmap</a>
+      <a href="#report-bug" class="bug-report-nav" data-open-bug-report aria-haspopup="dialog">Report a bug</a>
     </nav>
     <a class="header-cta" href="#download" data-open-download aria-haspopup="dialog">Download <span aria-hidden="true">↓</span></a>
     <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
@@ -303,8 +341,96 @@
     </div>
   </dialog>
 
+  <dialog class="velora-bug-dialog" id="veloraBugDialog" aria-labelledby="bugDialogTitle">
+    <div class="bug-dialog-shell">
+      <div class="bug-dialog-header">
+        <div class="bug-dialog-brand"><span class="bug-dialog-brand-mark">v</span> VELORA FEEDBACK</div>
+        <button class="bug-dialog-close" type="button" data-close-bug-report aria-label="Close bug report">×</button>
+      </div>
+      <div class="bug-dialog-content">
+        <p class="bug-kicker">HELP US IMPROVE VELORA</p>
+        <h2 class="bug-title" id="bugDialogTitle">Found something broken?</h2>
+        <p class="bug-intro">Tell us what happened. Your report goes to the VELORA team so we can investigate and improve the browser.</p>
+        <form class="bug-form" id="veloraBugForm">
+          <div class="bug-field bug-field-full">
+            <label for="bugTitle">Short summary <span aria-hidden="true">*</span></label>
+            <input id="bugTitle" name="title" type="text" maxlength="120" minlength="5" placeholder="e.g. Gemini replies with an error" required />
+          </div>
+          <div class="bug-field">
+            <label for="bugCategory">What is the issue about?</label>
+            <select id="bugCategory" name="category" required>
+              <option value="browser">Browsing / websites</option>
+              <option value="tabs">Tabs / navigation</option>
+              <option value="performance">Performance / memory</option>
+              <option value="ai">AI assistant</option>
+              <option value="account">Google sign-in / account</option>
+              <option value="settings">Settings / appearance</option>
+              <option value="downloads">Downloads</option>
+              <option value="crash">Crash / startup</option>
+              <option value="other">Something else</option>
+            </select>
+          </div>
+          <div class="bug-field">
+            <label for="bugSeverity">How serious is it?</label>
+            <select id="bugSeverity" name="severity" required>
+              <option value="normal">Normal</option>
+              <option value="low">Minor inconvenience</option>
+              <option value="high">Major feature broken</option>
+              <option value="critical">Browser cannot be used</option>
+            </select>
+          </div>
+          <div class="bug-field bug-field-full">
+            <label for="bugDescription">What happened? <span aria-hidden="true">*</span></label>
+            <textarea id="bugDescription" name="description" minlength="15" maxlength="5000" placeholder="Describe what you were doing and what went wrong…" required></textarea>
+            <small>At least 15 characters. Please don't include passwords, API keys, or private information.</small>
+          </div>
+          <div class="bug-field bug-field-full">
+            <label for="bugSteps">Steps to reproduce (optional)</label>
+            <textarea id="bugSteps" name="steps_to_reproduce" maxlength="3000" placeholder="1. Open VELORA&#10;2. Click…&#10;3. The issue happens…"></textarea>
+          </div>
+          <div class="bug-field">
+            <label for="bugExpected">What did you expect? (optional)</label>
+            <textarea id="bugExpected" name="expected_behavior" maxlength="1500" placeholder="What should have happened?"></textarea>
+          </div>
+          <div class="bug-field">
+            <label for="bugActual">What happened instead? (optional)</label>
+            <textarea id="bugActual" name="actual_behavior" maxlength="1500" placeholder="What happened instead?"></textarea>
+          </div>
+          <div class="bug-field">
+            <label for="bugVersion">VELORA version</label>
+            <input id="bugVersion" name="app_version" type="text" maxlength="40" value="0.1.26 Beta" required />
+          </div>
+          <div class="bug-field">
+            <label for="bugPlatform">Operating system</label>
+            <select id="bugPlatform" name="platform" required>
+              <option value="Windows 11">Windows 11</option>
+              <option value="Windows 10">Windows 10</option>
+              <option value="Linux">Linux</option>
+              <option value="Other / unsure">Other / not sure</option>
+            </select>
+          </div>
+          <div class="bug-field bug-field-full">
+            <label for="bugEmail">Email address (optional)</label>
+            <input id="bugEmail" name="contact_email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" />
+            <small>Only include this if you'd like the team to be able to follow up.</small>
+          </div>
+          <div class="bug-honeypot" aria-hidden="true">
+            <label for="bugWebsite">Leave this field empty</label>
+            <input id="bugWebsite" name="website" type="text" tabindex="-1" autocomplete="off" />
+          </div>
+          <p class="bug-privacy-note">When you submit, VELORA sends the information in this form plus this website's page URL and browser user-agent string. It does not upload files or read your other tabs. Never paste an API key, password, or sensitive personal data into a report.</p>
+          <div class="bug-form-actions">
+            <button class="bug-cancel" type="button" data-close-bug-report>Cancel</button>
+            <button class="bug-submit" id="bugSubmitButton" type="submit">Submit bug report ↗</button>
+          </div>
+          <p class="bug-status" id="bugReportStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
   <footer class="site-footer">
-    <div class="footer-main"><a class="brand footer-brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 36 36" fill="none"><path d="M18 3.5 32 11.7v12.6L18 32.5 4 24.3V11.7L18 3.5Z" stroke="currentColor" stroke-width="1.6"/><path d="m11 13 7 13 7-13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="8.1" r="1.7" fill="currentColor"/></svg></span><span>VELORA</span></a><p>A calmer way to browse.<br />Made with intention.</p><a class="footer-top" href="#top">BACK TO TOP ↑</a></div>
+    <div class="footer-main"><a class="brand footer-brand" href="#top"><span class="brand-mark"><svg viewBox="0 0 36 36" fill="none"><path d="M18 3.5 32 11.7v12.6L18 32.5 4 24.3V11.7L18 3.5Z" stroke="currentColor" stroke-width="1.6"/><path d="m11 13 7 13 7-13" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="18" cy="8.1" r="1.7" fill="currentColor"/></svg></span><span>VELORA</span></a><p>A calmer way to browse.<br />Made with intention.</p><a class="footer-report-bug" href="#report-bug" data-open-bug-report aria-haspopup="dialog">Report a bug ↗</a><a class="footer-top" href="#top">BACK TO TOP ↑</a></div>
     <div class="footer-bottom"><span>© 2026 VELORA · AN INDEPENDENT BROWSER PROJECT</span><span>VELORA 0.1.26 BETA — AVAILABLE FOR WINDOWS</span></div>
   </footer>
   <script src="script.js"></script>
@@ -484,5 +610,137 @@
     })();
   </script>
 
+
+  <script>
+    (() => {
+      "use strict";
+
+      // SUPABASE SETUP:
+      // 1. Replace these two values with your Supabase Project URL and anon/public key.
+      // 2. Run the supplied supabase-bug-reports.sql in the Supabase SQL Editor.
+      // IMPORTANT: Never put a service_role/secret key in this public website.
+      const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+      const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+      const SUPABASE_TABLE = "bug_reports";
+
+      const dialog = document.getElementById("veloraBugDialog");
+      const form = document.getElementById("veloraBugForm");
+      const status = document.getElementById("bugReportStatus");
+      const submitButton = document.getElementById("bugSubmitButton");
+      if (!dialog || !form || !status || !submitButton) return;
+
+      function setStatus(message, state) {
+        status.textContent = message || "";
+        status.dataset.state = state || "";
+      }
+
+      function openDialog() {
+        setStatus("", "");
+        if (!dialog.open) dialog.showModal();
+        window.setTimeout(() => document.getElementById("bugTitle")?.focus(), 30);
+      }
+
+      function closeDialog() {
+        if (dialog.open) dialog.close();
+      }
+
+      document.addEventListener("click", (event) => {
+        const opener = event.target.closest("[data-open-bug-report]");
+        if (opener) {
+          event.preventDefault();
+          openDialog();
+          return;
+        }
+        if (event.target.closest("[data-close-bug-report]")) closeDialog();
+      });
+
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) closeDialog();
+      });
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        const data = new FormData(form);
+        // Quietly discard automated submissions that fill the hidden honeypot.
+        if (String(data.get("website") || "").trim()) {
+          form.reset();
+          setStatus("Thanks. Your report has been received.", "success");
+          return;
+        }
+
+        if (SUPABASE_URL === "YOUR_SUPABASE_PROJECT_URL" || SUPABASE_ANON_KEY === "YOUR_SUPABASE_ANON_KEY") {
+          setStatus("Bug reporting is not connected yet. Add your Supabase Project URL and anon/public key in the configuration block near the bottom of index.html.", "error");
+          return;
+        }
+
+        let projectUrl;
+        try {
+          projectUrl = new URL(SUPABASE_URL);
+          if (projectUrl.protocol !== "https:") throw new Error("The Supabase URL must use HTTPS.");
+        } catch (error) {
+          setStatus(`Supabase configuration error: ${error.message}`, "error");
+          return;
+        }
+
+        const report = {
+          title: String(data.get("title") || "").trim(),
+          category: String(data.get("category") || "other"),
+          severity: String(data.get("severity") || "normal"),
+          description: String(data.get("description") || "").trim(),
+          steps_to_reproduce: String(data.get("steps_to_reproduce") || "").trim() || null,
+          expected_behavior: String(data.get("expected_behavior") || "").trim() || null,
+          actual_behavior: String(data.get("actual_behavior") || "").trim() || null,
+          app_version: String(data.get("app_version") || "Unknown").trim(),
+          platform: String(data.get("platform") || "Other / unsure"),
+          contact_email: String(data.get("contact_email") || "").trim() || null,
+          page_title: document.title,
+          page_url: window.location.href,
+          user_agent: navigator.userAgent
+        };
+
+        submitButton.disabled = true;
+        submitButton.textContent = "Submitting…";
+        setStatus("Sending your report securely to VELORA…", "");
+
+        try {
+          const endpoint = `${projectUrl.origin}${projectUrl.pathname.replace(/\/+$/, "")}/rest/v1/${encodeURIComponent(SUPABASE_TABLE)}`;
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "apikey": SUPABASE_ANON_KEY,
+              "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
+              "Content-Type": "application/json",
+              "Prefer": "return=minimal"
+            },
+            body: JSON.stringify(report)
+          });
+
+          if (!response.ok) {
+            const responseText = await response.text();
+            let detail = responseText;
+            try {
+              const parsed = JSON.parse(responseText);
+              detail = parsed.message || parsed.error_description || parsed.details || parsed.hint || responseText;
+            } catch (_) { /* Keep plain-text response details. */ }
+            throw new Error(`Supabase returned HTTP ${response.status}${detail ? `: ${detail}` : "."}`);
+          }
+
+          form.reset();
+          document.getElementById("bugVersion").value = "0.1.26 Beta";
+          document.getElementById("bugPlatform").value = /Windows NT 10/i.test(navigator.userAgent) ? "Windows 11" : "Other / unsure";
+          setStatus("Thank you! Your bug report was submitted successfully.", "success");
+        } catch (error) {
+          setStatus(`We couldn't submit your report. ${error.message}`, "error");
+        } finally {
+          submitButton.disabled = false;
+          submitButton.textContent = "Submit bug report ↗";
+        }
+      });
+    })();
+  </script>
+
 </body>
 </html>
+
