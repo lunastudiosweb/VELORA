@@ -619,8 +619,10 @@
       // 1. Replace these two values with your Supabase Project URL and anon/public key.
       // 2. Run the supplied supabase-bug-reports.sql in the Supabase SQL Editor.
       // IMPORTANT: Never put a service_role/secret key in this public website.
-      const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-      const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+      // Supabase project settings. The publishable key is intended for public browser use.
+      // Row Level Security must remain enabled; never use a service_role/secret key here.
+      const SUPABASE_URL = "https://egktjnewhbnsqvqkrtju.supabase.co";
+      const SUPABASE_ANON_KEY = "sb_publishable_0VFDp38eI71qMTz9j2sq2w_FyBLWPHT";
       const SUPABASE_TABLE = "bug_reports";
 
       const dialog = document.getElementById("veloraBugDialog");
@@ -670,8 +672,9 @@
           return;
         }
 
-        if (SUPABASE_URL === "https://egktjnewhbnsqvqkrtju.supabase.co" || SUPABASE_ANON_KEY === "sb_publishable_0VFDp38eI71qMTz9j2sq2w_FyBLWPHT") {
-          setStatus("Bug reporting is not connected yet. Add your Supabase Project URL and anon/public key in the configuration block near the bottom of index.html.", "error");
+        if (!SUPABASE_URL || SUPABASE_URL.includes("YOUR_SUPABASE_PROJECT_URL") ||
+            !SUPABASE_ANON_KEY || SUPABASE_ANON_KEY.includes("YOUR_SUPABASE_ANON_KEY")) {
+          setStatus("Bug reporting is not configured. Check the Supabase project URL and publishable key near the bottom of index.html.", "error");
           return;
         }
 
@@ -709,8 +712,10 @@
           const response = await fetch(endpoint, {
             method: "POST",
             headers: {
+              // Supabase publishable keys belong in the apikey header.
+              // Do not send a publishable key as a Bearer JWT; authenticated user
+              // sessions, if added later, should supply their own access token here.
               "apikey": SUPABASE_ANON_KEY,
-              "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
               "Content-Type": "application/json",
               "Prefer": "return=minimal"
             },
