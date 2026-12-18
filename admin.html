@@ -255,9 +255,9 @@
       const actions = document.createElement("div"); actions.className = "detail-actions";
       const save = document.createElement("button"); save.type = "button"; save.className = "primary-btn"; save.textContent = "Save changes";
       const refresh = document.createElement("button"); refresh.type = "button"; refresh.className = "secondary-btn"; refresh.textContent = "Refresh inbox";
-      actions.append(refresh, dismiss, save); editor.appendChild(actions);
       const dismiss = document.createElement("button"); dismiss.type = "button"; dismiss.className = "secondary-btn";
       dismiss.textContent = report.dismissed_at ? "Restore to inbox" : "Dismiss report";
+      actions.append(refresh, dismiss, save); editor.appendChild(actions);
       const saveStatus = addText(editor, "p", "status-message", ""); saveStatus.setAttribute("role", "status");
       dismiss.addEventListener("click", async () => {
         dismiss.disabled = true;
